@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Mamaga!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --pastel-pink: #ffd1dc;
+            --soft-gold: #f9d976;
+            --cream: #fff9f0;
+            --light-blue: #e0f7fa;
+            --dark-text: #5a4a66;
+            --accent: #ff6b9d;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--pastel-pink) 100%);
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            padding-bottom: 2rem;
+        }
+        
+        /* Balloon Animation */
+        .balloon {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            border-radius: 50%;
+            opacity: 0.8;
+            z-index: -1;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(-40px) translateX(-10px); }
+            75% { transform: translateY(-60px) translateX(5px); }
+            100% { transform: translateY(-100vh) translateX(0); }
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(5px);
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .student-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--soft-gold);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            margin: 1.5rem auto;
+            display: block;
+        }
+        
+        .message {
+            font-size: 1.4rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: var(--dark-text);
+        }
+        
+        /* Gallery Styles */
+        .section-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin: 3rem 0 2rem;
+            color: var(--accent);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--soft-gold);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            padding: 0 1.5rem 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            height: 220px;
+            position: relative;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Tribute Section */
+        .tribute-section {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 3rem 1.5rem;
+            margin: 2rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(5px);
+        }
+        
+        .affirmations {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .affirmation-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid var(--accent);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .affirmation-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .affirmation-card i {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Interactive Elements */
+        .interactive-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            padding: 2rem 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 107, 157, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn:hover {
+            background: #ff528a;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 107, 157, 0.5);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Guestbook */
+        .guestbook {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2rem;
+            margin: 2rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .guestbook form {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .guestbook input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+        
+        .guestbook input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        
+        .messages {
+            margin-top: 1.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .message-item {
+            background: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 15px;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        /* Countdown Timer */
+        .countdown {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.8);
+            margin: 2rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+        
+        .countdown-values {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-box {
+            background: var(--pastel-pink);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 80px;
+        }
+        
+        .countdown-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 1.3rem;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3.2rem;
+            }
+            
+            .student-photo {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .message {
+                font-size: 1.2rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 1rem;
+            }
+            
+            .gallery-item {
+                height: 160px;
+            }
+            
+            .countdown-box {
+                min-width: 60px;
+                padding: 0.8rem;
+            }
+            
+            .countdown-value {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .student-photo {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .affirmation-card {
+                max-width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .guestbook form {
+                flex-direction: column;
+            }
+            
+            .interactive-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* Lightbox for Photos */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+        
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border: 3px solid white;
+            border-radius: 10px;
+        }
+        
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        /* Local Video Modal */
+        #videoModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        #birthdayVideo {
+            width: 90%;
+            max-width: 800px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Balloons -->
+    <div class="balloon" style="top: 10%; left: 5%; background: var(--pastel-pink); animation-delay: 0s;"></div>
+    <div class="balloon" style="top: 20%; left: 15%; background: var(--soft-gold); animation-delay: 2s;"></div>
+    <div class="balloon" style="top: 30%; left: 85%; background: var(--light-blue); animation-delay: 4s;"></div>
+    <div class="balloon" style="top: 40%; left: 90%; background: var(--pastel-pink); animation-delay: 1s;"></div>
+    <div class="balloon" style="top: 60%; left: 10%; background: var(--soft-gold); animation-delay: 3s;"></div>
+    <div class="balloon" style="top: 70%; left: 80%; background: var(--light-blue); animation-delay: 5s;"></div>
+    
+    <!-- Hero Section -->
+    <header>
+        <div class="hero-content">
+            <h1>Happy Birthday, Delali!</h1>
+            <img src="MG9.jpeg" alt="Delali smiling on her birthday" class="student-photo">
+            <p class="message">You inspire everyone around you with your curiosity, kindness, and brilliance.</p>
+        </div>
+    </header>
+    
+    <!-- Photo Gallery -->
+    <section>
+        <h2 class="section-title">Birthday Memories</h2>
+        <div class="gallery">
+            <div class="gallery-item"><img src="MG1.jpeg" alt="Dela's birthday memory 1"></div>
+            <div class="gallery-item"><img src="MG2.jpeg" alt="Dela's birthday cake"></div>
+            <div class="gallery-item"><img src="MG3.jpeg" alt="Dela with friends at birthday party"></div>
+            <div class="gallery-item"><img src="MG4.jpeg" alt="Dela and family"></div>
+            <div class="gallery-item"><img src="MG5.jpeg" alt="Dela and friends"></div>
+            <div class="gallery-item"><img src="MG99.jpg" alt="Dela and friends"></div>
+            <div class="gallery-item"><img src="MG7.jpeg" alt="Dela's cake"></div>
+            <div class="gallery-item"><img src="MG8.jpeg" alt="Dela and friends"></div>
+        </div>
+    </section>
+    
+    <!-- Tribute Section -->
+    <section class="tribute-section">
+        <h2 class="section-title">Why We Celebrate You</h2>
+        <div class="affirmations">
+            <div class="affirmation-card">
+                <i class="fas fa-lightbulb"></i>
+                <p>You light up everywhere with your positive vibes.</p>
+            </div>
+            <div class="affirmation-card">
+                <i class="fas fa-heart"></i>
+                <p>You lead with empathy and grace in everything you do.</p>
+            </div>
+            <div class="affirmation-card">
+                <i class="fas fa-star"></i>
+                <p>The future is brighter because you're in it.</p>
+            </div>
+            <div class="affirmation-card">
+                <i class="fas fa-smile"></i>
+                <p>Your positive energy makes everyone around you better.</p>
+            </div>
+            <div class="affirmation-card">
+                <i class="fas fa-graduation-cap"></i>
+                <p>Your curiosity and intelligence inspire us all.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Interactive Elements -->
+    <div class="interactive-container">
+        <button id="openVideoBtn" class="btn">
+            <i class="fas fa-play"></i> Play Birthday Song
+        </button>
+        <button id="confettiBtn" class="btn">
+            <i class="fas fa-confetti"></i> More Confetti!
+        </button>
+    </div>
+    
+    <!-- Guestbook -->
+    <div class="guestbook">
+        <h2 class="section-title">Leave a Birthday Wish</h2>
+        <form id="guestbookForm">
+            <input type="text" id="wishInput" placeholder="Your birthday message..." required>
+            <button type="submit" class="btn">Send Wish</button>
+        </form>
+        <div class="messages" id="messagesContainer">
+            <!-- Messages will appear here -->
+        </div>
+    </div>
+    
+    <!-- Countdown Timer -->
+    <div class="countdown">
+        <h2 class="section-title">Days Until Next Birthday</h2>
+        <div class="countdown-values">
+            <div class="countdown-box">
+                <div class="countdown-value" id="days">--</div>
+                <div class="countdown-label">Days</div>
+            </div>
+            <div class="countdown-box">
+                <div class="countdown-value" id="hours">--</div>
+                <div class="countdown-label">Hours</div>
+            </div>
+            <div class="countdown-box">
+                <div class="countdown-value" id="minutes">--</div>
+                <div class="countdown-label">Minutes</div>
+            </div>
+            <div class="countdown-box">
+                <div class="countdown-value" id="seconds">--</div>
+                <div class="countdown-label">Seconds</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Closing Message -->
+    <footer>
+        <p>Wishing you a year filled with joy, discovery, and dreams come true. We love you dearly!!!</p>
+    </footer>
+    
+    <!-- Photo Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Enlarged birthday photo">
+    </div>
+    
+    <!-- LOCAL VIDEO MODAL -->
+    <div id="videoModal">
+        <video 
+          id="birthdayVideo" 
+          controls
+          preload="metadata">
+          <source src="birthdaysong.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <script>
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#f9d976', '#ffd1dc', '#a29bfe', '#55efc4'];
+            const container = document.body;
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.position = 'fixed';
+                confetti.style.top = '-10px';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.opacity = Math.random() * 0.8 + 0.2;
+                confetti.style.zIndex = '1000';
+                
+                container.appendChild(confetti);
+                
+                // Animate confetti
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+                });
+                
+                // Remove confetti after animation
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            createConfetti();
+            loadGuestbookMessages();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            setupScrollAnimations();
+        });
+        
+        // LOCAL VIDEO FUNCTIONALITY
+        document.getElementById('openVideoBtn').addEventListener('click', () => {
+            document.getElementById('videoModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            // Optional: Auto-play when opened (may be blocked by browser)
+            const video = document.getElementById('birthdayVideo');
+            video.play().catch(e => console.log("Autoplay prevented:", e));
+        });
+        
+        // Close video modal
+        function closeVideoModal() {
+            const video = document.getElementById('birthdayVideo');
+            video.pause();
+            video.currentTime = 0; // Reset to start
+            document.getElementById('videoModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close when clicking close button or outside video
+        document.getElementById('videoModal').addEventListener('click', (e) => {
+            if (e.target.id === 'videoModal') {
+                closeVideoModal();
+            }
+        });
+        
+        // Also close with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('videoModal').style.display === 'flex') {
+                closeVideoModal();
+            }
+        });
+        
+        // Additional confetti button
+        document.getElementById('confettiBtn').addEventListener('click', createConfetti);
+        
+        // Guestbook functionality
+        document.getElementById('guestbookForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const wish = document.getElementById('wishInput').value.trim();
+            if (wish) {
+                addGuestbookMessage(wish);
+                document.getElementById('wishInput').value = '';
+            }
+        });
+        
+        function addGuestbookMessage(message) {
+            const messagesContainer = document.getElementById('messagesContainer');
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message-item';
+            messageElement.textContent = message;
+            messagesContainer.prepend(messageElement);
+            
+            let messages = JSON.parse(localStorage.getItem('birthdayWishes') || '[]');
+            messages.unshift({ text: message, timestamp: new Date().toISOString() });
+            localStorage.setItem('birthdayWishes', JSON.stringify(messages));
+        }
+        
+        function loadGuestbookMessages() {
+            const messages = JSON.parse(localStorage.getItem('birthdayWishes') || '[]');
+            const messagesContainer = document.getElementById('messagesContainer');
+            messagesContainer.innerHTML = '';
+            messages.forEach(msg => {
+                const el = document.createElement('div');
+                el.className = 'message-item';
+                el.textContent = msg.text;
+                messagesContainer.appendChild(el);
+            });
+        }
+        
+        // Lightbox functionality for photos
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSrc = item.querySelector('img').src;
+                document.getElementById('lightbox-img').src = imgSrc;
+                document.getElementById('lightbox').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        document.querySelector('.close-lightbox').addEventListener('click', () => {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('lightbox')) {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // AUTO COUNTDOWN TO NEXT BIRTHDAY (March 3)
+        function updateCountdown() {
+            const now = new Date();
+            let nextBirthday = new Date(now.getFullYear(), 2, 3); // Mar 3
+            
+            if (nextBirthday <= now) {
+                nextBirthday.setFullYear(now.getFullYear() + 1);
+            }
+            
+            const diffMs = nextBirthday - now;
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        
+        // Scroll animations for affirmations
+        function setupScrollAnimations() {
+            const cards = document.querySelectorAll('.affirmation-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => observer.observe(card));
+        }
+    </script>
+</body>
+</html>
